@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}New Ticket{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+  <form method="post">
+    <label for="subject">Subject</label>
+    <input name="subject" id="subject" required
+           value="{{ request.form.get('subject', '') }}">
+    <label for="description">Description</label>
+    <textarea name="description" id="description" required>{{ request.form.get('description', '') }}</textarea>
+    <input type="submit" value="Save">
+  </form>
+{% endblock %}

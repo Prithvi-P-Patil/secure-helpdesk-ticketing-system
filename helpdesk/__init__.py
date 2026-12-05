@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask, render_template
+from flask import Flask
 
 
 def create_app(test_config=None):
@@ -21,13 +21,8 @@ def create_app(test_config=None):
     from . import auth
     app.register_blueprint(auth.bp)
 
-    @app.get("/")
-    def index():
-        return render_template('welcome.html')
-
-    @app.get("/dashboard")
-    @auth.login_required
-    def dashboard():
-        return render_template('dashboard.html')
+    from . import tickets
+    app.register_blueprint(tickets.bp)
+    app.add_url_rule('/', endpoint='index')
 
     return app
