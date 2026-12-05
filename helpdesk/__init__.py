@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask
+from flask import Flask, render_template
 
 
 def create_app(test_config=None):
@@ -23,6 +23,11 @@ def create_app(test_config=None):
 
     @app.get("/")
     def index():
-        return "Hello, Secure Helpdesk!"
+        return render_template('welcome.html')
+
+    @app.get("/dashboard")
+    @auth.login_required
+    def dashboard():
+        return render_template('dashboard.html')
 
     return app
