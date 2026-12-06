@@ -1,16 +1,32 @@
 {% extends 'base.html' %}
 
 {% block header %}
-  <h1>{% block title %}New Ticket{% endblock %}</h1>
+  <h1>{% block title %}{% if ticket %}Edit Ticket{% else %}New Ticket{% endif %}{% endblock %}</h1>
 {% endblock %}
 
 {% block content %}
   <form method="post">
     <label for="subject">Subject</label>
     <input name="subject" id="subject" required
-           value="{{ request.form.get('subject', '') }}">
+           value="{{ request.form.get('subject', ticket['subject'] if ticket else '') }}">
     <label for="description">Description</label>
-    <textarea name="description" id="description" required>{{ request.form.get('description', '') }}</textarea>
+    <textarea name="description" id="description" required>{{ request.form.get('description', ticket['description'] if ticket else '') }}</textarea>
+    {% if ticket and is_admin %}
+      <label for="status">Status</label>
+      <select name="status" id="status">
+        {% for s in statuses %}
+          <option value="{{ s }}" {% if ticket['status'] == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    {% elif ticket %}
+      <p>Status: {{ ticket['status'] }}</p>
+    {% endif %}
     <input type="submit" value="Save">
   </form>
+  {% if ticket %}
+    <form method="post" action="{{ url_for('tickets.delete', id=ticket['id']) }}"
+          onsubmit="return confirm('Delete this ticket?');">
+      <input class="danger" type="submit" value="Delete">
+    </form>
+  {% endif %}
 {% endblock %}
