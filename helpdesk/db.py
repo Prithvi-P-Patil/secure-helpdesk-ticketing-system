@@ -3,6 +3,7 @@ from datetime import datetime
 
 import click
 from flask import current_app, g
+from werkzeug.security import generate_password_hash
 
 
 def get_db():
@@ -29,11 +30,17 @@ def init_db():
     with current_app.open_resource('schema.sql') as f:
         db.executescript(f.read().decode('utf8'))
 
+    db.execute(
+        'INSERT INTO user (username, password, role) VALUES (?, ?, ?)',
+        ('admin', generate_password_hash('admin'), 'admin'),
+    )
+    db.commit()
+
 
 @click.command('init-db')
 def init_db_command():
     init_db()
-    click.echo('Initialized the database.')
+    click.echo('Initialized the database. Seed admin: admin / admin')
 
 
 sqlite3.register_converter(
