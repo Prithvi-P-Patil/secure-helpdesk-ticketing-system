@@ -18,3 +18,7 @@ Seed admin after init-db: **admin / admin**
 ```bash
 flask --app app run
 ```
+
+## Security
+
+See [docs/security-features.md](docs/security-features.md) for ownership checks, XSS defence, login protection, and related controls.

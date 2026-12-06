@@ -79,6 +79,7 @@ def create():
                 (subject, description, g.user['id']),
             )
             db.commit()
+            flash('Ticket created.')
             return redirect(url_for('tickets.index'))
 
     return render_template('tickets/form.html', ticket=None)
@@ -115,6 +116,7 @@ def update(id):
                 (subject, description, status, id),
             )
             db.commit()
+            flash('Ticket updated.')
             return redirect(url_for('tickets.index'))
 
     return render_template(
@@ -132,4 +134,5 @@ def delete(id):
     db = get_db()
     db.execute('DELETE FROM ticket WHERE id = ?', (id,))
     db.commit()
+    flash('Ticket deleted.')
     return redirect(url_for('tickets.index'))
