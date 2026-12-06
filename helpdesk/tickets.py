@@ -35,14 +35,23 @@ def index():
     if g.user is None:
         return render_template('welcome.html')
 
-    tickets = get_db().execute(
-        'SELECT t.id, subject, description, status, created,'
-        ' created_by, u.username'
-        ' FROM ticket t JOIN user u ON t.created_by = u.id'
-        ' WHERE t.created_by = ?'
-        ' ORDER BY created DESC',
-        (g.user['id'],),
-    ).fetchall()
+    db = get_db()
+    if g.user['role'] == 'admin':
+        tickets = db.execute(
+            'SELECT t.id, subject, description, status, created,'
+            ' created_by, u.username'
+            ' FROM ticket t JOIN user u ON t.created_by = u.id'
+            ' ORDER BY created DESC'
+        ).fetchall()
+    else:
+        tickets = db.execute(
+            'SELECT t.id, subject, description, status, created,'
+            ' created_by, u.username'
+            ' FROM ticket t JOIN user u ON t.created_by = u.id'
+            ' WHERE t.created_by = ?'
+            ' ORDER BY created DESC',
+            (g.user['id'],),
+        ).fetchall()
 
     return render_template('tickets/index.html', tickets=tickets)
 
