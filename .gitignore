@@ -2,11 +2,11 @@
 .cursorignore
 AGENTS.md
 
-Secure-help-desk/
-flask-practice/
-SAST/
-Screenshots/
-checklist.md
+/Secure-help-desk/
+/flask-practice/
+/SAST/
+/Screenshots/
+/checklist.md
 
 __pycache__/
 *.py[cod]
